@@ -1,25 +1,58 @@
 @font-face { font-family: Gabarito; src: url(gabarito.ttf); font-weight: 700; font-display: swap; }
 @font-face { font-family: Figtree; src: url(figtree.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Figtree; src: url(figtree-700.ttf); font-weight: 700; font-display: swap; }
 
-:root { --bg: #fbf8ec; --papel: #fffdf7; --ink: #14261c; --mute: #5c5a45; --line: #e6d6b4; --enlace: #2f6417; --tabla: #e7c998; --canto: #c99e60; }
+:root { color-scheme: light dark; --bg: #fbf8ec; --papel: #fffdf7; --ink: #14261c; --mute: #5c5a45; --line: #e6d6b4; --boton: #1d4a2c; --on: #fbf8ec; --enlace: #2f6417; --tabla: #e7c998; --canto: #c99e60; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #1b1710; --papel: #2a241a; --ink: #f8eed9; --mute: #c4b798; --line: #4a3f2b; --enlace: #a3d977; --tabla: #8a6a3f; --canto: #5f4624; }
+  :root { --bg: #1b1710; --papel: #2a241a; --ink: #f8eed9; --mute: #c4b798; --line: #4a3f2b; --boton: #9bcf4f; --on: #14261c; --enlace: #a3d977; --tabla: #8a6a3f; --canto: #5f4624; }
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 Figtree, system-ui, sans-serif; }
 main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
 main { padding-top: 2.5rem; }
-h1, h2 { font-family: Gabarito, system-ui, sans-serif; line-height: 1.2; }
+main.ancho { max-width: 66rem; }
+h1, h2, h3 { font-family: Gabarito, system-ui, sans-serif; line-height: 1.2; text-wrap: balance; }
 h1 { font-size: 2rem; margin: 0 0 .5rem; }
 h2 { font-size: 1.3rem; margin: 2rem 0 .5rem; }
+.ancho h2 { font-size: 1.75rem; margin-top: 3.5rem; }
+h3 { font-size: 1.3rem; margin: 2.5rem 0 1rem; }
 a { color: var(--enlace); }
+:focus-visible { outline: 3px solid #6aa92f; outline-offset: 3px; }
 .centro { text-align: center; }
 .logo { display: block; width: min(20rem, 80%); height: auto; margin: 0 auto 1.5rem; }
 .logo.chico { width: 11rem; }
+.nota { color: var(--mute); }
+.boton { display: inline-block; padding: .75rem 1.75rem; border-radius: 1.75rem; background: var(--boton); color: var(--on); font-weight: 700; text-decoration: none; }
+footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem; padding-bottom: 2rem; color: var(--mute); font-size: .95rem; }
+
+/* la mascota y lo que dice */
+.habla { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin: 2rem 0; }
+.mascota { flex: none; width: clamp(8rem, 38vw, 13rem); padding: 0; border: 0; background: none; cursor: pointer; }
+.mascota img, .mascota svg { display: block; width: 100%; height: auto; }
+.globo { max-width: 17rem; margin: 0; padding: .75rem 1.1rem; background: var(--papel); border: 1px solid var(--line); border-radius: 1.25rem; font-weight: 700; line-height: 1.4; }
+
+/* los frascos sobre su repisa */
 .repisa { display: flex; justify-content: center; align-items: flex-end; gap: .5rem; margin: 2rem 0 0; padding: 0 .75rem; }
 .repisa img { width: 23%; max-width: 8rem; height: auto; }
-.tabla { height: .9rem; background: var(--tabla); border-bottom: .35rem solid var(--canto); border-radius: .2rem; box-sizing: content-box; }
-.caja { background: var(--papel); border: 1px solid var(--line); border-radius: 1rem; padding: .25rem 1.25rem; margin-top: 2rem; }
-.nota { color: var(--mute); }
-footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem; padding-bottom: 2rem; color: var(--mute); font-size: .95rem; }
+.tabla { max-width: 40rem; height: 1.25rem; background: var(--tabla); border-bottom: .35rem solid var(--canto); border-radius: .2rem; margin: 0 auto 1.75rem; }
+
+/* las pantallas: en teléfono se deslizan */
+.pantallas { display: flex; gap: 1.25rem; margin: 1.5rem -1.25rem 0; padding: .25rem 1.25rem 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1.25rem; list-style: none; }
+.pantallas li { flex: 0 0 min(72vw, 18rem); scroll-snap-align: start; }
+.pantallas img { display: block; width: 100%; height: auto; border: .4rem solid #10160f; border-radius: 1.75rem; }
+.pantallas h3 { margin: 1rem 0 .25rem; }
+.pantallas p { margin: 0; }
+@media (min-width: 60rem) {
+  .pantallas { display: grid; grid-template-columns: repeat(3, 17rem); justify-content: space-around; gap: 3rem 1.25rem; overflow: visible; }
+}
+
+/* el listado de recetas */
+.saltos { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.25rem; }
+.saltos a { padding: .4rem 1rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--papel); text-decoration: none; }
+.estante { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); row-gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.estante li { text-align: center; line-height: 1.25; font-size: .95rem; }
+.estante img { display: block; width: 5rem; height: auto; margin: 0 auto; }
+.estante span { display: block; padding: .7rem .35rem 0; border-top: .6rem solid var(--tabla); box-shadow: inset 0 .2rem var(--canto); overflow-wrap: break-word; }
+.estante small { display: block; color: var(--mute); font-size: .85rem; }
+@media (min-width: 60rem) { .estante { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); } }

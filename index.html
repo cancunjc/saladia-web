@@ -10,39 +10,63 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<main>
+<main class="ancho">
   <div class="centro">
     <picture>
       <source srcset="logo-oscuro.svg" media="(prefers-color-scheme: dark)">
       <img class="logo" src="logo.svg" alt="Saladia" width="820" height="256">
     </picture>
     <h1>Destapa y disfruta tu ensalada</h1>
-    <p>Planea tus comidas de la semana, en frasco o para comer el mismo día.</p>
+    <p>Planea tus comidas de la semana, en frasco o para comer el mismo día.<br><strong>Muy pronto para iPhone y Android.</strong></p>
+  </div>
+  <div class="habla">
+    <button class="mascota" data-gesto="saluda"><img src="mascota.svg" alt="La mascota de Saladia saluda" width="820" height="960"></button>
+    <p class="globo">¡Hola! Te ayudo a preparar tu semana.</p>
   </div>
 
+  <h2 class="centro">Así funciona</h2>
+  <ol class="pantallas" tabindex="0" aria-label="Pantallas de la app">
+    <li><img src="pantalla-elegir.webp" alt="Pantalla Elige tus comidas, con las ensaladas en repisas y los cinco días abajo" width="600" height="1298"><h3>Elige tus comidas</h3><p>Tú escoges los días y las ensaladas, o la app llena la semana por ti.</p></li>
+    <li><img src="pantalla-semana.webp" alt="Pantalla Tu semana, con cinco frascos de lunes a viernes" width="600" height="1298"><h3>Mira tu semana</h3><p>Lo que dura menos se come primero.</p></li>
+    <li><img src="pantalla-lista.webp" alt="Pantalla Lista del súper, con verduras y cantidades" width="600" height="1298" loading="lazy"><h3>Compra lo justo</h3><p>La lista se arma sola: una cebolla, no media taza.</p></li>
+    <li><img src="pantalla-guia.webp" alt="Pantalla Preparar frascos, en el primer paso, con cronómetro" width="600" height="1298" loading="lazy"><h3>Prepara con una guía</h3><p>Qué va en cada frasco, cuánto y en qué orden.</p></li>
+    <li><img src="pantalla-hoy.webp" alt="Pantalla Hoy, con el frasco del lunes" width="600" height="1298" loading="lazy"><h3>Come a tiempo</h3><p>Cada mañana, un aviso te dice qué toca.</p></li>
+    <li><img src="pantalla-receta.webp" alt="Pantalla de la receta Camarón y Aguacate, con sus capas" width="600" height="1298" loading="lazy"><h3>Conoce cada receta</h3><p>Cada capa, con su cantidad, en frasco o sin frasco.</p></li>
+  </ol>
+
+  <h2 class="centro">143 recetas</h2>
+  <p class="centro">93 ensaladas y 50 aderezos.</p>
+  <div class="habla">
+    <button class="mascota" data-gesto="antoja"><img src="mascota.svg" alt="La mascota de Saladia mira su frasco con antojo" width="820" height="960"></button>
+    <p class="globo">¿Cuál se te antoja?</p>
+  </div>
   <div class="repisa" aria-hidden="true">
-    <img src="frasco-01.webp" alt="" width="600" height="1200">
-    <img src="frasco-13.webp" alt="" width="600" height="1200">
-    <img src="frasco-37.webp" alt="" width="600" height="1200">
-    <img src="frasco-45.webp" alt="" width="600" height="1200">
+    <img src="frasco-01.webp" alt="" width="600" height="1200" loading="lazy">
+    <img src="frasco-13.webp" alt="" width="600" height="1200" loading="lazy">
+    <img src="frasco-37.webp" alt="" width="600" height="1200" loading="lazy">
+    <img src="frasco-45.webp" alt="" width="600" height="1200" loading="lazy">
   </div>
   <div class="tabla"></div>
+  <p class="centro"><a class="boton" href="recetas.html">Ver todas las recetas</a></p>
 
-  <h2>Elige tus comidas</h2>
-  <p>Tú escoges los días y las ensaladas.</p>
-  <h2>Compra lo justo</h2>
-  <p>La lista del súper se arma sola, en unidades de compra.</p>
-  <h2>Prepara con una guía</h2>
-  <p>Qué va en cada frasco, cuánto y en qué orden.</p>
-  <h2>Que no se te pase</h2>
-  <p>Un aviso diario te recuerda lo que toca comer.</p>
-
-  <div class="caja">
-    <p><strong>Muy pronto para iPhone y Android.</strong> Sin cuentas y funciona sin internet.</p>
+  <div class="habla">
+    <button class="mascota" data-gesto="celebra"><img src="mascota.svg" alt="La mascota de Saladia celebra" width="820" height="960"></button>
+    <p class="globo">Sin cuentas ni anuncios. Y funciona sin internet.</p>
   </div>
 </main>
 <footer>
-  <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="mailto:cancunjc78@gmail.com">cancunjc78@gmail.com</a></p>
+  <p><a href="recetas.html">Recetas</a> · <a href="privacidad.html">Aviso de privacidad</a> · <a href="mailto:cancunjc78@gmail.com">cancunjc78@gmail.com</a></p>
 </footer>
+<script>
+// Cada mascota hace su gesto al aparecer y cada vez que se toca. Sin esto, se queda en reposo.
+fetch('mascota.svg').then(r => r.text()).then(svg => {
+  const haz = b => { const s = b.firstElementChild, g = b.dataset.gesto; s.classList.remove(g); s.getBoundingClientRect(); s.classList.add(g); };
+  const ve = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { ve.unobserve(e.target); setTimeout(haz, 400, e.target); } }), { threshold: .6 });
+  document.querySelectorAll('.mascota').forEach(b => {
+    const alt = b.firstElementChild.alt; b.innerHTML = svg; b.firstElementChild.setAttribute('aria-label', alt);
+    b.onclick = () => haz(b); ve.observe(b);
+  });
+});
+</script>
 </body>
 </html>
